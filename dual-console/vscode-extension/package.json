@@ -1,0 +1,347 @@
+{
+  "name": "dual-console",
+  "displayName": "Dual Console",
+  "description": "Ask Codex and Claude together from a VS Code side bar tab.",
+  "version": "0.3.3",
+  "publisher": "local-dualconsole",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "dualConsoleSecondary",
+          "title": "Dual Console",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "dualConsoleSecondary": [
+        {
+          "id": "dualConsole.view",
+          "type": "webview",
+          "name": "Dual Console"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "dualConsole.open",
+        "title": "Open",
+        "category": "Dual Console",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "dualConsole.openInEditor",
+        "title": "Open in Editor Tab",
+        "category": "Dual Console",
+        "icon": "$(multiple-windows)"
+      },
+      {
+        "command": "dualConsole.openInBrowser",
+        "title": "Open in Browser",
+        "category": "Dual Console",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "dualConsole.askSelection",
+        "title": "Ask Codex + Claude about Selection",
+        "category": "Dual Console"
+      },
+      {
+        "command": "dualConsole.restart",
+        "title": "Restart Dashboard",
+        "category": "Dual Console",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "dualConsole.newChat",
+        "title": "New Chat",
+        "category": "Dual Console",
+        "icon": "$(add)"
+      },
+      {
+        "command": "dualConsole.dashboardSettings",
+        "title": "Dashboard Settings",
+        "category": "Dual Console",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "dualConsole.history",
+        "title": "Chat History",
+        "category": "Dual Console",
+        "icon": "$(history)"
+      },
+      {
+        "command": "dualConsole.usage",
+        "title": "Usage",
+        "category": "Dual Console",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "dualConsole.modeDual",
+        "title": "Use Dual Mode",
+        "category": "Dual Console"
+      },
+      {
+        "command": "dualConsole.modeClaude",
+        "title": "Use Claude Only",
+        "category": "Dual Console"
+      },
+      {
+        "command": "dualConsole.modeCodex",
+        "title": "Use Codex Only",
+        "category": "Dual Console"
+      },
+      {
+        "command": "dualConsole.exportChat",
+        "title": "Export Chat",
+        "category": "Dual Console",
+        "icon": "$(export)"
+      },
+      {
+        "command": "dualConsole.help",
+        "title": "Keyboard Shortcuts and Help",
+        "category": "Dual Console",
+        "icon": "$(question)"
+      },
+      {
+        "command": "dualConsole.palette",
+        "title": "Dashboard Command Palette",
+        "category": "Dual Console"
+      },
+      {
+        "command": "dualConsole.accounts",
+        "title": "Accounts",
+        "category": "Dual Console",
+        "icon": "$(account)"
+      },
+      {
+        "command": "dualConsole.gateway",
+        "title": "Open Prompt in Claude Code + Codex",
+        "category": "Dual Console",
+        "icon": "$(link-external)"
+      },
+      {
+        "command": "dualConsole.localModels",
+        "title": "Local Models (On / Off)",
+        "category": "Dual Console",
+        "icon": "$(server-process)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "dualConsole.open",
+        "key": "ctrl+alt+d",
+        "mac": "cmd+alt+d"
+      },
+      {
+        "command": "dualConsole.askSelection",
+        "key": "ctrl+alt+shift+d",
+        "mac": "cmd+alt+shift+d",
+        "when": "editorHasSelection"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "dualConsole.askSelection",
+          "when": "editorHasSelection",
+          "group": "navigation@90"
+        },
+        {
+          "command": "dualConsole.gateway",
+          "when": "editorHasSelection",
+          "group": "navigation@91"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "dualConsole.openInEditor",
+          "when": "view == dualConsole.view",
+          "group": "navigation@1"
+        },
+        {
+          "command": "dualConsole.openInBrowser",
+          "when": "view == dualConsole.view",
+          "group": "navigation@2"
+        },
+        {
+          "command": "dualConsole.restart",
+          "when": "view == dualConsole.view",
+          "group": "navigation@3"
+        },
+        {
+          "command": "dualConsole.newChat",
+          "when": "view == dualConsole.view",
+          "group": "1_chat@1"
+        },
+        {
+          "command": "dualConsole.dashboardSettings",
+          "when": "view == dualConsole.view",
+          "group": "3_app@1"
+        },
+        {
+          "command": "dualConsole.history",
+          "when": "view == dualConsole.view",
+          "group": "1_chat@2"
+        },
+        {
+          "command": "dualConsole.usage",
+          "when": "view == dualConsole.view",
+          "group": "3_app@3"
+        },
+        {
+          "command": "dualConsole.modeDual",
+          "when": "view == dualConsole.view",
+          "group": "2_mode@1"
+        },
+        {
+          "command": "dualConsole.modeClaude",
+          "when": "view == dualConsole.view",
+          "group": "2_mode@2"
+        },
+        {
+          "command": "dualConsole.modeCodex",
+          "when": "view == dualConsole.view",
+          "group": "2_mode@3"
+        },
+        {
+          "command": "dualConsole.exportChat",
+          "when": "view == dualConsole.view",
+          "group": "1_chat@3"
+        },
+        {
+          "command": "dualConsole.help",
+          "when": "view == dualConsole.view",
+          "group": "3_app@5"
+        },
+        {
+          "command": "dualConsole.palette",
+          "when": "view == dualConsole.view",
+          "group": "3_app@4"
+        },
+        {
+          "command": "dualConsole.accounts",
+          "when": "view == dualConsole.view",
+          "group": "3_app@2"
+        },
+        {
+          "command": "dualConsole.localModels",
+          "when": "view == dualConsole.view",
+          "group": "3_app@6"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Dual Console",
+      "properties": {
+        "dualConsole.folder": {
+          "type": "string",
+          "default": "",
+          "description": "Folder that contains the Dual Console server.mjs. User settings only; a project cannot change it.",
+          "scope": "machine"
+        },
+        "dualConsole.node": {
+          "type": "string",
+          "default": "",
+          "description": "Path to node.exe. Leave empty to use C:\\Program Files\\nodejs\\node.exe, or node on PATH. User settings only; a project cannot change it.",
+          "scope": "machine"
+        },
+        "dualConsole.statusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a Dual Console button in the status bar."
+        },
+        "dualConsole.mode": {
+          "type": "string",
+          "enum": [
+            "both",
+            "codex",
+            "claude"
+          ],
+          "enumDescriptions": [
+            "Dual mode: ask Codex and Claude together",
+            "Codex only",
+            "Claude only"
+          ],
+          "default": "both",
+          "description": "Default mode for new chats. Synced with the dashboard.",
+          "scope": "application"
+        },
+        "dualConsole.theme": {
+          "type": "string",
+          "enum": [
+            "system",
+            "dark",
+            "light"
+          ],
+          "default": "system",
+          "description": "Dashboard theme. \"system\" follows VS Code. Synced with the dashboard.",
+          "scope": "application"
+        },
+        "dualConsole.motion": {
+          "type": "boolean",
+          "default": true,
+          "description": "Animated background. Synced with the dashboard.",
+          "scope": "application"
+        },
+        "dualConsole.reactive": {
+          "type": "boolean",
+          "default": true,
+          "description": "Background speeds up gently while you type (it reads no text). Synced with the dashboard.",
+          "scope": "application"
+        },
+        "dualConsole.sendKey": {
+          "type": "string",
+          "enum": [
+            "ctrl",
+            "enter"
+          ],
+          "enumDescriptions": [
+            "Ctrl + Enter sends",
+            "Enter sends (Shift + Enter for a new line)"
+          ],
+          "default": "ctrl",
+          "description": "Key that sends a question. Synced with the dashboard.",
+          "scope": "application"
+        },
+        "dualConsole.lean": {
+          "type": "string",
+          "enum": [
+            "quality",
+            "balanced",
+            "saver"
+          ],
+          "default": "quality",
+          "description": "Efficiency mode lean. Synced with the dashboard.",
+          "scope": "application"
+        },
+        "dualConsole.editor": {
+          "type": "string",
+          "enum": [
+            "codex",
+            "claude"
+          ],
+          "default": "codex",
+          "description": "Which model writes the combined answer. Synced with the dashboard.",
+          "scope": "application"
+        }
+      }
+    }
+  }
+}

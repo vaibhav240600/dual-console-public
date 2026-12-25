@@ -1,0 +1,24 @@
+#accessBar,.auditActions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#accessBar{font-size:12px;color:var(--muted);margin:0 0 5px}
+#accessBar button{border:1px solid var(--edge);padding:3px 10px;font-size:12px;min-height:25px;background:var(--band);color:var(--cyan);border-radius:7px}
+#accessBar button:hover{border-color:var(--cyan)}
+#sourceReview{width:min(780px,94vw);max-width:94vw;max-height:92dvh;overflow:auto}
+#sourceReview input[type=text],#auditFolder,#sourceReview textarea{min-width:0;flex:1;padding:10px;border:1px solid var(--edge);border-radius:8px;color:var(--ink);background:var(--band)}
+#sourceReview textarea{width:100%;margin:10px 0}
+#auditSources{max-height:34dvh;overflow:auto}
+#auditSources>div{display:flex;gap:10px;align-items:flex-start;padding:8px;border-bottom:1px solid var(--edge)}
+#auditSources details{min-width:0;overflow-wrap:anywhere}
+#auditSources summary{cursor:pointer;color:var(--cyan);font-size:13px}
+#auditSources pre{font:12px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#sourceReview p{font-size:13px;line-height:1.45}
+#auditSend{white-space:normal}
+@media(max-width:400px){#accessBar{font-size:11px;gap:4px}#accessBar button{padding:2px 7px}}
+#accessBar [aria-pressed=true]{border-color:#599ae2;background:#224977;color:#fff}
+#connectFolder{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#buildHint{font-size:12px;color:var(--muted);overflow-wrap:anywhere;margin:4px 0 9px}
+#buildLog{max-height:46vh;overflow:auto;overflow-wrap:anywhere}
+.buildRound{padding:12px;background:var(--band);margin:6px 0;border-radius:8px}
+.buildRound h3{font-size:14px;color:var(--cyan);margin:12px 0 4px}
+.buildRound pre{font:13px/1.5 Consolas,monospace;white-space:pre-wrap;max-height:24vh;overflow:auto}
+.buildCard:not(:empty){border:1px solid #4986cb;border-radius:8px;padding:10px}
+.buildCard button{margin:5px}

@@ -1,0 +1,80 @@
+.bar .right, #dock .compose{position:relative}
+.cmdSurface,dialog#commandPalette,dialog#commandConfirm{
+  background:var(--surface);color:var(--ink);border:1px solid var(--border);
+  border-radius:14px;box-shadow:0 16px 52px #02091d32,0 2px 6px #02091d10
+}
+[data-theme=dark] .cmdSurface,[data-theme=dark] dialog#commandPalette,[data-theme=dark] dialog#commandConfirm{
+  background:linear-gradient(145deg,#111e39,#0b1126 62%);border-color:#344c72;
+  box-shadow:0 16px 60px #0008,0 0 0 1px #8dcfff09 inset
+}
+#moreMenu,#slashMenu{position:absolute;z-index:8;padding:6px}
+#moreMenu{right:0;top:calc(100% + 6px);width:min(270px,calc(100vw - 30px));max-height:calc(92dvh - 60px);overflow:auto}
+#moreMenu [data-command="palette"],#moreMenu [data-command="keys"]{margin-top:6px}
+#moreMenu [data-command="export"],#moreMenu [data-command="settings"]{margin-bottom:6px;position:relative}
+#moreMenu [data-command="export"]::after,#moreMenu [data-command="settings"]::after{
+  content:"";position:absolute;left:9px;right:9px;bottom:-6px;border-bottom:1px solid var(--border)
+}
+#slashMenu{bottom:calc(100% + 7px);left:0;width:min(540px,100%);padding:0;overflow:hidden}
+#commandPalette[open]{display:flex;flex-direction:column;max-height:min(80dvh,670px);width:min(570px,94%);padding:0;overflow:hidden}
+#commandPalette .dialoghead{padding:14px 16px 10px 20px}
+#commandPalette h2,#commandConfirm h2{font-size:19px;letter-spacing:-.3px}
+#commandPalette .dialoghead button{font-size:22px;line-height:1.1}
+#commandSearch{
+  flex:none;margin:0 15px 8px;width:calc(100% - 30px);background:var(--glass);
+  border:1px solid var(--border);padding:10px 13px;border-radius:8px;font-size:14px;color:var(--ink)
+}
+#commandSearch::placeholder{color:var(--sub)}
+#commandSearch:focus-visible{outline:2px solid var(--cool);outline-offset:0}
+#commandTips{font-size:13px;margin:3px 19px 8px;overflow:auto;max-height:18dvh;flex-shrink:0}
+.cmdList{padding:4px 7px;overflow:auto;overscroll-behavior:contain;scroll-padding:4px}
+#slashList{max-height:min(37dvh,325px)}
+#commandResults{min-height:62px;flex:auto}
+.cmdSurface .cmdHeading{
+  color:var(--sub);font-size:10.5px;font-weight:650;letter-spacing:.9px;text-transform:uppercase;
+  padding:10px 12px 5px
+}
+.cmdSurface .cmdRow{
+  width:100%;display:flex;align-items:center;gap:10px;text-align:left;justify-content:flex-start;padding:9px 11px;
+  min-height:38px;color:var(--ink);font-size:13px;font-weight:500;line-height:1.4;border-radius:8px
+}
+.cmdSurface .cmdRow svg{display:block;width:17px;height:17px;flex:none;stroke:var(--sub);fill:none;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.cmdSurface .cmdLabel{flex:1;min-width:0;overflow-wrap:anywhere}
+.cmdSurface .cmdId{font:500 12px/1.45 Consolas,monospace;color:var(--cool)}
+.cmdSurface .cmdArg{color:var(--sub);font:400 11.5px/1.5 "Segoe UI",sans-serif}
+#slashMenu .cmdId{width:36%;min-width:80px}
+#slashMenu .cmdLabel{color:var(--muted);font-size:12.5px}
+.cmdSurface .cmdCost,.cmdSurface kbd{
+  font:500 11px/1.4 "Segoe UI",sans-serif;color:var(--muted);
+  background:var(--glass);border:1px solid var(--border);border-radius:5px;padding:2px 5px
+}
+.cmdSurface .cmdCost{color:var(--cool)}
+.cmdSurface .cmdRow:hover:not(:disabled),.cmdSurface .cmdRow:focus-visible{background:var(--mist)}
+.cmdSurface .cmdRow[aria-selected=true],#moreMenu .cmdRow:focus-visible{
+  background:var(--band);box-shadow:inset 2px 0 var(--cool);outline:none
+}
+.cmdSurface .cmdRow[aria-selected=true] svg,#moreMenu .cmdRow:focus-visible svg{stroke:var(--cool)}
+.cmdEmpty{padding:18px 12px;font-size:13px;color:var(--sub)}
+.cmdFooter{
+  border-top:1px solid var(--border);color:var(--sub);font-size:11.5px;padding:9px 15px;
+  text-align:right;white-space:pre-wrap
+}
+.cmdTier{display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:8px;margin-bottom:7px;color:var(--cool)}
+.cmdTier button{font-size:12px;padding:5px 9px}
+@media(max-width:550px){
+  .cmdSurface .cmdRow{min-height:40px;padding:8px;gap:7px}
+  .cmdSurface .cmdId{font-size:11.5px}
+  .cmdSurface .cmdArg{display:block;font-size:10.5px}
+  .cmdSurface .cmdCost,.cmdSurface kbd{font-size:10px;padding:2px 4px}
+  #slashMenu .cmdLabel{font-size:12px}
+  #slashMenu kbd,#slashMenu svg{display:none}
+  #slashMenu .cmdId{width:30%}
+  .cmdFooter{padding:8px 10px;font-size:11px;text-align:center;white-space:normal}
+  #commandPalette .cmdCost{display:none}
+  #commandPalette:not([data-view=keys]) kbd{display:none}
+}
+@media(max-height:510px){
+  #commandPalette[open]{max-height:94dvh}
+  #commandPalette .dialoghead{padding:6px 10px}
+  .cmdFooter{display:none}
+  #slashList{max-height:min(30dvh,125px)}
+}

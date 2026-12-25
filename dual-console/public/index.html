@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dual Console</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/session.css">
+<link rel="stylesheet" href="/efficiency.css">
+<link rel="stylesheet" href="/settings.css">
+<link rel="stylesheet" href="/commands.css">
+<link rel="stylesheet" href="/extras.css">
+<script defer src="/features.js"></script>
+<script defer src="/chat.js"></script>
+<script defer src="/tide.js"></script>
+<script defer src="/efficiency.js"></script>
+<script defer src="/commands.js"></script>
+<script defer src="/settings.js"></script>
+<script defer src="/extras.js"></script>
+<link rel="stylesheet" href="/team.css">
+<link rel="stylesheet" href="/workbench.css">
+<link rel="stylesheet" href="/agents.css">
+<link rel="stylesheet" href="/project-pair.css">
+<script defer src="/team.js"></script>
+<script defer src="/workbench.js"></script>
+<script defer src="/agents.js"></script>
+<script defer src="/project-pair.js"></script>
+<link rel="stylesheet" href="/audit.css">
+<script defer src="/app.js"></script>
+<script defer src="/audit.js"></script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><canvas id="tide"></canvas><canvas id="reflection"></canvas></div>
+<div class="shell">
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 44 38" width="40" height="36" aria-hidden="true"><path d="M20 4H4v18q0 11 11 11h8V15Q23 4 12 4" fill="#3286ed"/><path d="M23 33h17V15Q40 4 29 4h-8v18q0 11 11 11" fill="#81ceff"/><path d="M21 5l2 1v26l-2-1z" fill="#172539"/></svg>Dual Console</div>
+<h1>New chat</h1>
+<div class="right">
+<button id="motion" class="plain" title="Pause background" aria-label="Pause background">Ⅱ</button>
+<button id="theme" class="plain" aria-label="Toggle dark theme" title="Toggle dark theme" aria-pressed="false">☾</button>
+<button class="plain" id="historyBtn"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M2 10a8 8 0 1 0 2-5L2 7m0-5v5h5M10 5v5l3 2"/></svg>History</button>
+<button class="plain" id="reset" title="Clear the current answers, prompt and all follow-up context"><span class="icon">↻</span> Start fresh</button>
+<button id="accounts" class="outline"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="6" r="3.5"/><path d="M3 18a7 6 0 0 1 14 0"/></svg> Accounts</button>
+<button id="more" class="plain" type="button" title="More actions" aria-label="More actions" aria-haspopup="menu" aria-expanded="false">⋯</button>
+</div>
+</div></header>
+<div class="page">
+<aside id="rail">
+<button id="newChat">＋ <span>New chat</span></button>
+<button id="toolsOpen"><span aria-hidden="true">&gt;_</span> Terminal &amp; Git</button>
+<button id="teamOpen"><span aria-hidden="true">⌘</span> Coding session</button>
+<button id="searchChats"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><path d="M12 12l6 6"/></svg> Search history</button>
+<div class="railCaption">Recent chats</div>
+<div id="recents"></div>
+<div class="railEnd"><div class="railCaption">This tab</div><div id="budgetSlot"></div><div id="miniLimit"></div></div>
+</aside>
+<main class="wrap">
+<div class="lead">
+<div class="modes" role="group" aria-label="Send to">
+<button data-mode="claude" aria-pressed="false" aria-keyshortcuts="Alt+3" title="Claude only (Alt+3)">Claude</button>
+<button data-mode="both" aria-pressed="true" aria-keyshortcuts="Alt+1" title="Ask Codex and Claude (Alt+1)">
+<svg viewBox="0 0 28 20" width="22" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9.5" cy="10" r="7.5"/><circle cx="18.5" cy="10" r="7.5"/><circle cx="14" cy="10" r="1.7" stroke="none" fill="currentColor"/></svg>Dual Mode</button>
+<button data-mode="codex" aria-pressed="false" aria-keyshortcuts="Alt+2" title="Codex only (Alt+2)">Codex</button>
+</div>
+</div>
+<div class="toolstrip">
+<div id="presets"><button data-preset="quick" title="One request to Codex Luna High">Quick answer</button><button data-preset="pair" title="Astra Medium and Sonnet Medium, no automatic merge">Two opinions</button><button data-preset="deep" title="Astra High and Opus High, no automatic merge">Deep dive</button></div>
+<button id="usage" class="budget" title="Open usage details"><span class="dot"></span><span id="quota">Usage</span><span id="counter">0 sent</span> ›</button>
+</div>
+<div id="thread" tabindex="0" aria-label="Chat messages">
+<section id="emptyChat">
+<svg viewBox="0 0 120 84" width="92" height="70" aria-hidden="true" fill="none" stroke-width="1.7"><g stroke="#62c6ff"><circle cx="46" cy="42" r="31"/><circle cx="46" cy="42" r="25" opacity=".48"/><path d="M30 42h7l5-12 6 24 5-12h14" stroke-width="2.5"/></g><g stroke="#9186ff"><circle cx="74" cy="42" r="31"/><circle cx="74" cy="42" r="25" opacity=".48"/><path d="M67 42h5l5-9 5 18 4-9h6" stroke-width="2.5"/></g></svg>
+<h2>What’s on your mind?</h2><p>Ask once. Claude and Codex agree on one Dual answer.</p>
+<div class="ideas">
+<button data-idea="plan"><span>↗</span>Plan something</button><button data-idea="brainstorm"><span>✧</span>Brainstorm ideas</button><button data-idea="weigh"><span>⇄</span>Compare options</button>
+</div>
+</section>
+<div id="pastTurns"></div>
+<section class="compose" aria-label="Compose">
+<div id="accessBar"><button id="plainChat" aria-pressed="true">Chat</button><button id="buildMode" aria-pressed="false">Build</button><button id="connectFolder">Connect folder</button><button id="detachFolder" hidden aria-label="Disconnect folder">×</button><button id="openAudit" title="Inspect tracked files and review excerpts before sending">Audit</button><button id="openCode" title="Work in an isolated Git copy">Branch</button></div><div id="buildHint" hidden>Direct edits · Approve changes and commands · Sessions saved locally</div><section id="buildLog" hidden aria-label="Build activity"></section>
+<textarea aria-label="Your prompt" id="prompt" maxlength="16000" placeholder="What would you like Claude and Codex to work through?" rows="2" autocomplete="off" spellcheck="true"></textarea>
+<div id="attachments" hidden aria-label="Attached files"></div><input type="file" id="attachInput" multiple hidden accept="image/png,image/jpeg,image/webp,image/gif,.txt,.md,.markdown,.json,.csv,.tsv,.log,.xml,.yaml,.yml,.ini,.toml,.js,.mjs,.cjs,.ts,.tsx,.jsx,.py,.java,.c,.h,.cpp,.cs,.go,.rs,.rb,.php,.sh,.ps1,.bat,.sql,.html,.css,.srt,.vtt">
+<div class="controls"><button type="button" class="plain" id="attach" title="Attach images or text files (you can also paste or drop them)" aria-label="Attach files">📎</button><button type="button" class="outline" id="compactOptions" aria-expanded="false" aria-controls="composeOptions">Options</button><div id="composeOptions">
+<label class="switch" title="Review a local model recommendation before sending"><input type="checkbox" id="efficient"><i></i>Efficiency</label>
+<button class="plain" id="ratingsBtn" hidden>Ratings</button>
+<label class="switch"><input type="checkbox" id="remember"><i></i>Follow-up context</label><button id="preview" hidden>View context</button>
+<label class="switch" id="autoLabel"><input type="checkbox" id="auto"><i></i>Agreed answer</label>
+<label class="switch"><input type="checkbox" id="saveLocal" checked><i></i>Save history</label>
+</div><button id="gateway" class="plain" hidden title="Pre-fill the official panels for review. Their accounts and permissions apply.">Open in Claude Code + Codex</button>
+<div class="right"><span id="shortcut">Ctrl + Enter</span><button id="send" class="primary">Let’s go <span aria-hidden="true">↑</span></button><button id="stop" hidden>Stop</button></div>
+</div></section>
+<div class="subline"><span id="note"></span><span id="calls"></span></div>
+<p id="notice" role="alert" hidden></p>
+<section id="questionBar" hidden aria-label="Current exchange">
+<details><summary>Last question</summary><p id="questionText"></p></details>
+<div class="right"><button class="plain" id="reuse">Edit prompt</button><button class="plain" id="handoff" title="Copy the question and visible replies to your clipboard for manual sharing">Copy exchange</button></div>
+</section>
+<section id="answers" class="answers">
+<article id="claude">
+<div class="head"><div class="mark"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M16 3v26M3 16h26M7 7l18 18M7 25 25 7M11 4l10 24M4 11l24 10M4 21l24-10M11 28 21 4"/></svg></div>
+<div><h2>Claude</h2><button class="profile" title="Switch Claude account">Checking sign-in…</button></div>
+<span class="state" role="status">Idle</span></div>
+<div class="settings"><select class="model" aria-label="Claude model"></select><select id="claudeEffort" aria-label="Claude effort"></select></div>
+<div class="result"></div>
+<div class="actions"><span class="meta"></span><button class="plain retry" hidden>Retry</button><button class="plain copy" hidden>Copy</button></div></article>
+<article id="codex">
+<div class="head"><div class="mark"><svg viewBox="0 0 32 32" width="24" height="24" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="m7 10 6 6-6 6m10 0h8"/></svg></div>
+<div><h2>Codex</h2><button class="profile" title="Switch Codex account">Checking sign-in…</button></div>
+<span class="state" role="status">Idle</span></div>
+<div class="settings"><select class="model" aria-label="Codex model"></select><select id="effort" aria-label="Codex effort"></select></div>
+<div class="result"></div>
+<div class="actions"><span class="meta"></span><button class="plain retry" hidden>Retry</button><button class="plain copy" hidden>Copy</button></div></article>
+</section>
+<article id="unified">
+<div class="head"><div class="mark"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"><path d="M5 7c11 0 8 9 16 9h6M5 25c11 0 8-9 16-9m1-5 5 5-5 5"/></svg></div>
+<h2>Dual answer</h2><span class="state" role="status">Idle</span>
+<div class="right"><select id="editor" aria-label="Dual answer written by"><option value="codex">Use Codex</option><option value="claude">Use Claude</option></select><button id="merge" class="outline" disabled>Make Dual answer</button></div></div>
+<p class="share">A Dual answer sends the question and both replies to the selected model for one extra request.</p>
+<div class="result" hidden></div><div class="actions" hidden><span class="meta"></span><button class="plain" id="howTheyGot" hidden aria-expanded="false" aria-controls="answers">How they got there</button><button class="plain copy" hidden>Copy</button></div>
+</article>
+<div id="feedback" hidden><span id="ratingText"></span><button class="outline" data-rating="positive">Helpful</button><button class="outline" data-rating="negative">Missed the mark</button><button class="outline" id="stronger">Review stronger model</button></div>
+</div>
+<div id="dock"><div id="composeSlot"></div><footer id="privacy"></footer></div>
+</main></div></div>
+<dialog id="routeReview" aria-labelledby="routeHeading">
+<div class="dialoghead"><h2 id="routeHeading">Efficiency mode</h2><button class="plain close" aria-label="Close">×</button></div>
+<p id="routeStatus" role="status">Checking your request locally…</p>
+<div id="routeOptions" hidden>
+<div class="routeGrid">
+<label>Send to<select id="routeProvider"></select></label>
+<label>Effort level<select id="routeTier"><option value="quick">Quick</option><option value="balanced">Balanced</option><option value="deep">Deep</option></select></label>
+</div>
+<div id="routeModels"></div>
+<div id="routeQuestions"></div>
+<details id="routeTrail"><summary>Check follow-up context</summary><div></div></details>
+<div class="dialogfoot"><button id="routeManual" class="outline">Adjust manually</button><button id="routeSend" class="primary"></button></div>
+</div></dialog>
+<dialog id="ratings" aria-labelledby="ratingsHeading">
+<div class="dialoghead"><h2 id="ratingsHeading">Local ratings</h2><button class="plain close" aria-label="Close">×</button></div>
+<p>Use your ratings to guide future model choices for this pair of accounts. Only the task category, effort level, rating and time are saved here. Chat history is stored separately.</p>
+<label class="switch"><input type="checkbox" id="learn"><i></i>Learn from my ratings in this tab</label>
+<p id="ratingsInfo"></p>
+<div id="ratingStats"></div>
+<div class="dialogfoot"><button class="plain" id="resetRatings">Delete ratings</button><button class="outline" id="exportRatings">Export counts</button><button class="primary close">Done</button></div>
+</dialog>
+<dialog id="archive"><div class="dialoghead"><h2>Chat history</h2><button class="plain close" aria-label="Close">×</button></div>
+<p id="archiveLabel"></p><input type="search" id="find" placeholder="Search questions and answers" aria-label="Search saved chats" autocomplete="off">
+<div id="savedChats"></div><p role="status" id="archiveNote"></p>
+<div class="dialogfoot"><button id="clearAll" class="plain">Clear history</button><button class="primary close">Done</button></div>
+</dialog>
+<dialog id="confirmDelete"><h2>Delete saved conversations?</h2><p id="deleteInfo"></p><div class="dialogfoot"><button class="outline close">Cancel</button><button class="primary" id="deleteNow">Delete</button></div></dialog>
+<dialog id="localChat" class="personalDialog" aria-label="Local only">
+<div class="dialoghead"><h2>Local only</h2><button class="plain close" aria-label="Close">×</button></div>
+<p>Only Ollama on this PC receives this question. Each request starts fresh. Closing clears this window.</p>
+<select id="privateModel" aria-label="Local model"></select>
+<textarea id="privateDraft" maxlength="16000" placeholder="Ask your local model…" aria-label="Local question" autocomplete="off" spellcheck="false"></textarea>
+<details id="privateNotes"><summary>Use a private note</summary>
+<p>Choose one text or Markdown file up to 1 MB. Only the excerpts below go to your local model. Closing clears the note.</p>
+<input type="file" id="privateFile" accept=".txt,.md,.markdown" aria-label="Choose private note">
+<button class="outline" id="removeNote">Remove</button>
+<div id="noteStatus" role="status"></div><pre id="notePreview"></pre></details>
+<div id="privateAnswer" class="result" aria-live="polite"></div>
+<div class="dialogfoot"><button class="outline" id="privateRefresh">Refresh models</button><button class="primary" id="privateSend" disabled>Ask locally</button></div>
+</dialog>
+<dialog id="panelImport" class="personalDialog" aria-label="Panel replies">
+<div class="dialoghead"><h2>Panel replies</h2><button class="plain close" aria-label="Close">×</button></div>
+<p>Paste the two replies to compare them in a fresh chat. Your saved chats stay intact. Make Dual answer sends the question and both replies to the selected editor for one request.</p>
+<label>Question<textarea id="panelQuestion" maxlength="15000"></textarea></label>
+<label>Codex reply<textarea id="panelCodex" maxlength="64000"></textarea></label>
+<label>Claude Code reply<textarea id="panelClaude" maxlength="64000"></textarea></label>
+<div class="dialogfoot"><button class="outline close">Cancel</button><button class="primary" id="panelShow">Compare locally</button></div>
+</dialog>
+<dialog id="meter">
+<div class="dialoghead"><h2>Usage this session</h2><button class="plain close" aria-label="Close">×</button></div>
+<div id="windows"></div>
+<p id="updated"></p>
+<button class="outline" id="recheck">Refresh limits</button>
+<h3>Requests from this tab</h3><div id="usageRows"></div>
+<p>Counts include retries and Dual answers. Tokens cover successful replies with usage data, including cached input. A token count is not a percentage of your plan. Claude readings update on replies and expire after an hour or at reset. Refresh checks Codex and reloads the last Claude readings without sending a prompt.</p>
+<div class="dialogfoot"><button class="primary close">Done</button></div>
+</dialog>
+<dialog id="repeat"><div class="dialoghead"><h2>Repeat this request?</h2><button class="plain close" aria-label="Close">×</button></div><p id="repeatWhy"></p><div class="dialogfoot"><button class="outline close">Cancel</button><button class="primary" id="again">Send again</button></div></dialog>
+<dialog id="profiles"><div class="dialoghead"><h2>Accounts</h2><button class="plain close" aria-label="Close">×</button></div>
+<p>Default uses your existing CLI sign-in. New profiles have separate local sign-ins. Switching profiles clears both conversations and any draft.</p>
+<div id="profileRows"></div>
+<p class="hint">Use only your own authorized accounts. The provider handles sign-in in your browser. No passwords or tokens are entered here.</p>
+<div id="accountMessage" role="status"></div>
+<div class="dialogfoot"><button id="refresh" class="outline">Refresh sign-ins</button><button class="primary close">Done</button></div></dialog>
+<dialog id="context"><div class="dialoghead"><h2>Next prompt context</h2><button class="plain close" aria-label="Close">×</button></div>
+<p>Each model sees its own last three exchanges at most, limited to 24,000 characters. Changing models within one provider keeps that provider's context. Dual answers are excluded.</p>
+<section id="chatNotes" hidden><label>Pinned requirements<textarea id="pinnedText" rows="4" style="width:100%"></textarea></label>
+<label><input type="checkbox" id="shareReplies"> Share earlier Claude and Codex replies in this chat</label>
+<p>Clearing notes withdraws the instruction. It does not erase past messages. Clean session rebuilds from saved history.</p>
+<button id="saveNotes" class="outline">Save notes and sharing</button> <button id="cleanNative" class="outline">Clean session</button>
+<p id="notesStatus"></p><pre id="summaryText"></pre></section><div id="trail"></div>
+<div class="dialogfoot"><button class="primary close">Done</button></div></dialog>
+<dialog id="workbench" aria-labelledby="toolTitle">
+<div class="dialoghead"><h2 id="toolTitle">Terminal &amp; Git</h2><button class="plain close" aria-label="Close">×</button></div>
+<label for="projectFolder">Local project folder</label>
+<div class="folderRow"><input id="projectFolder" type="text" placeholder="C:\Projects\my-project" autocomplete="off" spellcheck="false"><button id="browseProject" class="outline">Browse…</button></div>
+<p>Browse or paste a folder path from File Explorer. Native tools open in separate windows using their own sign-ins and permissions. Chat messages stay here.</p>
+<div class="toolRow"><button class="primary" id="pairLaunch">Dual project</button><button class="outline" id="agentLaunch">Solo agent &amp; sessions</button></div>
+<div hidden id="editorTools"><h3>Current VS Code workspace</h3><div class="toolRow"><button class="outline" id="hostTerminal">New terminal…</button><button class="outline" id="hostScm">Source Control</button></div></div>
+<h3>Terminal</h3>
+<div class="toolRow"><button class="outline" data-tool="powershell">PowerShell</button><button class="outline" data-tool="bash">Git Bash</button><button class="outline" data-tool="cmd">Command Prompt</button><button class="outline" data-tool="wsl">WSL</button><button class="outline" data-tool="code">VS Code</button></div>
+<h3>Interactive coding agents</h3>
+<div class="toolRow"><button class="primary" data-tool="claude">Claude Code</button><button class="primary" data-tool="codex">Codex CLI</button><button id="copyTask" class="outline">Copy draft</button></div>
+<h3>Git repository</h3>
+<div class="toolRow"><button class="outline" data-git="status">Status</button><button class="outline" data-git="diff">Changes</button><button class="outline" data-git="staged">Staged</button><button class="outline" data-git="log">Recent commits</button><button class="outline" data-git="patch">View diff</button><button class="outline" data-git="stagedPatch">Staged diff</button></div>
+<output id="workStatus" role="status"></output>
+<pre id="gitOutput" hidden></pre>
+<button id="insertGit" class="outline" disabled>Add output to draft</button>
+<p>Git results stay local until you add them to a draft and send it. Review names and paths first. Use the terminal for commits and pushes.</p>
+</dialog>
+<dialog id="chooseProject">
+<div class="dialoghead"><h2>Use project files?</h2><button class="plain close" aria-label="Close">×</button></div>
+<p>Chat only sees your message and attachments. Choose Build for direct edits, Audit for source excerpts or Branch for isolated Git copies.</p>
+<div class="auditActions"><button id="chooseBuild" class="primary">Build directly</button><button id="chooseAudit" class="primary">Audit files</button><button id="chooseCode" class="outline">Branch</button><button id="chooseText" class="plain">Chat only</button></div>
+</dialog>
+<dialog id="sourceReview" aria-labelledby="auditTitle">
+<div class="dialoghead"><h2 id="auditTitle">Audit project files</h2><button class="plain" id="auditClose" aria-label="Close">×</button></div>
+<p>Scan source files in the current working folder, including uncommitted edits on disk. Expand the excerpts to review them. Only the selected excerpts and your question go to the models.</p>
+<div class="auditActions"><input id="auditFolder" placeholder="Local folder" aria-label="Local folder"><button id="auditBrowse" class="outline">Browse…</button></div>
+<textarea id="auditQuery" aria-label="Audit question" rows="3" maxlength="16000" placeholder="Describe the issue or enter symbols and file names"></textarea>
+<button id="auditScan" class="outline">Scan locally</button>
+<p id="auditStatus" role="status"></p><div id="auditSources"></div>
+<p id="auditCost"></p><button class="primary" id="auditSend" disabled>Send selected excerpts</button>
+</dialog>
+</body></html>

@@ -1,0 +1,12 @@
+#agents{width:min(800px,95vw);max-width:95vw;max-height:94dvh;overflow:auto;color:var(--ink)}
+#agents .aRow{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:12px 0}
+#agents label{display:grid;gap:5px;min-width:0;font-size:13px;margin-top:8px}
+#agents .aRow label{flex:1}
+#agents .aRow label:nth-child(2){flex:2}
+#agents input,#agents textarea,#agents select{width:100%;min-width:0;background:var(--band);color:var(--ink);padding:9px;border:1px solid var(--edge);border-radius:8px;font-size:14px}
+#agents p,#agents output,#agentRisk{font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+#agents pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:32dvh;overflow:auto;font:13px/1.55 Consolas,monospace;padding:12px;background:var(--band);border-radius:9px;user-select:text}
+#agentApproval{border:1px solid var(--cyan);padding:14px;border-radius:12px}
+#agentRisk{color:var(--cyan)}
+#agents summary{cursor:pointer}
+@media(max-width:540px){#agents .aRow label:nth-child(2){order:3;flex-basis:100%}}

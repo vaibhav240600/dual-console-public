@@ -1,0 +1,134 @@
+#preferences{width:min(760px,calc(100% - 24px));max-width:none;max-height:94dvh;padding:0;color:var(--ink);background:var(--surface);border:1px solid var(--border);overflow:hidden}
+#preferences[open]{display:flex;flex-direction:column}
+#preferences .dialoghead,#preferences .dialogfoot{margin:0;padding:12px 18px;gap:10px;flex:none;align-items:center}
+#preferences .dialoghead{border-bottom:1px solid var(--edge)}
+#preferences .dialogfoot{border-top:1px solid var(--edge);justify-content:flex-end}
+#preferences h2{font-size:19px}
+#preferences h3{margin:0 0 14px;font-size:17px}
+#preferences h4{margin:18px 0 6px}
+#prefStatus{flex:1;color:var(--cyan);font-size:12px}
+.prefGrid{display:grid;grid-template-columns:174px minmax(0,1fr);min-height:0;height:min(470px,65dvh);overflow:hidden}
+#prefTabs{padding:12px;display:flex;flex-direction:column;gap:4px;overflow:auto;background:var(--rail)}
+#prefTabs button{justify-content:flex-start;text-align:left;font-size:13px;color:var(--muted);padding:10px}
+#prefTabs [aria-pressed=true]{background:var(--band);color:var(--cyan);box-shadow:inset 2px 0 var(--cyan)}
+#prefBody{overflow:auto;min-width:0;overscroll-behavior:contain;padding:clamp(14px,2vw,24px)}
+#prefBody .prefLine{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--edge);padding:12px 0;font-size:14px;font-weight:500}
+#prefBody .prefLine small,#prefBody .prefNote{display:block;margin:4px 0 0;color:var(--muted);line-height:1.45;font-size:12px;font-weight:400}
+#prefBody .prefNote{margin:9px 0;font-size:13px}
+.prefLine select{min-width:100px;max-width:52%;font-size:13px}
+.prefLine input[type=checkbox]{appearance:none;cursor:pointer;flex:none;height:20px;width:35px;border:0;margin:0;padding:3px;border-radius:11px;background:#5a6983}
+.prefLine input[type=checkbox]::after{content:"";display:block;width:14px;height:14px;border-radius:50%;background:white}
+.prefLine input[type=checkbox]:checked{background:#228aee}
+.prefLine input[type=checkbox]:checked::after{transform:translateX(15px)}
+.prefLine input:disabled{opacity:.4;cursor:default}
+#prefBody .prefAction{font-size:13px;margin:10px 8px 0 0}
+#prefBody #deletePair{color:#f18473}
+.prefCode{display:block;overflow-wrap:anywhere;white-space:pre-wrap;padding:12px;font-size:12.5px;background:var(--glass);border-radius:8px;color:var(--ink);margin:10px 0}
+@media(max-width:610px){
+ #preferences .dialoghead,#preferences .dialogfoot{padding:9px 12px}
+ .prefGrid{display:flex;flex-direction:column;height:min(570px,70dvh)}
+ #prefTabs{flex:none;flex-flow:row wrap;padding:6px;gap:2px}
+ #prefTabs button{font-size:12px;padding:7px 8px}
+ #prefBody .prefLine{font-size:13px;gap:7px}
+ .prefLine select{min-width:80px;font-size:12px;padding:6px 3px}
+ #preferences .dialogfoot{flex-wrap:wrap}
+ #prefStatus:not(:empty){flex-basis:100%}
+}
+main.wrap{container-type:inline-size;--space:clamp(12px,round(nearest,1.5vw,4px),20px)}
+#thread{padding:var(--space) max(var(--space),calc((100% - 828px)/2))}
+#dock{padding:8px max(var(--space),calc((100% - 828px)/2)) 6px}
+#thread #emptyChat{min-height:0;margin:clamp(12px,7vh,76px) auto clamp(12px,4vh,40px);padding:0 0 8px}
+#emptyChat>svg{height:clamp(36px,6vh,60px);margin-bottom:8px}
+#emptyChat h2{font-size:clamp(21px,2vw,30px)}
+#emptyChat p{font-size:14px;margin:7px auto 16px}
+#thread .result{line-height:1.62}
+#thread .oldAnswer,#thread .answers article{min-width:0}
+#thread.answered .result{max-height:none;overflow:visible}
+#thread.answered #unified{margin-bottom:10px}
+#thread.answered .answers.single{grid-template-columns:minmax(0,1fr)}
+#thread.answered .answers.single article{width:100%;max-width:none}
+#thread .result pre{overflow:auto;max-width:100%}
+@container (max-width:760px){
+ #thread #emptyChat{margin:10px auto 16px}
+ #thread #emptyChat svg{height:38px}
+ #thread .ideas{display:flex;gap:6px;flex-wrap:wrap}
+ #thread .ideas button{padding:6px 9px;font-size:12px}
+ #thread .answers{gap:10px}
+ #thread .head{gap:6px}
+ #thread #unified .head{flex-wrap:wrap}
+ #thread .result{font-size:14px}
+ #thread .pastQuestion,#thread #questionBar{font-size:14px}
+}
+@container (max-width:440px){
+ #thread{padding:8px}
+ #thread .head .profile{font-size:11px}
+ #thread #emptyChat h2{font-size:22px}
+ #thread #emptyChat p{max-width:30ch;font-size:13px}
+ #thread #emptyChat .ideas{display:none}
+ #thread:not(.answered) .answers article{padding:12px}
+ #thread:not(.answered) .settings{padding-top:7px}
+ #thread:not(.answered) .answers h2{font-size:14px}
+ #thread .mark{display:flex}
+ #dock .subline{font-size:10px}
+ #dock .controls{gap:7px 9px}
+ #thread #paneSwitch{padding:4px;gap:2px}
+ #thread #paneSwitch button{min-width:0;padding:7px 4px;font-size:12px}
+}
+@media(max-height:700px){
+ #thread #emptyChat{margin:4px auto 8px}
+ #thread #emptyChat svg,#thread #emptyChat .ideas{display:none}
+ #thread #emptyChat p{margin:5px auto}
+ #thread #emptyChat h2{font-size:20px}
+}
+@media(max-width:400px){
+ #thread #paneSwitch:has([data-response=extras]) svg{display:none}
+ #thread .settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,36%);gap:6px}
+ #thread .settings select{width:100%;min-width:0}
+ #thread .head{flex-wrap:wrap}
+ #thread .profile{max-width:150px}
+ .bar #reset{display:none}
+ #dock .controls .switch{font-size:11px}
+ .bar .right{width:auto}
+}
+@media(max-width:340px){
+ .bar #motion{display:inline-flex}
+ .modes [data-mode=both] svg{display:none}
+ .toolstrip .budget{font-size:10px}
+ #dock .compose{padding:8px}
+ #dock .controls{gap:6px 4px}
+}
+
+/* Keep the two primary replies readable at tablet widths. */
+.shell .bar{height:44px;min-height:44px;padding-block:4px;gap:8px}
+.shell .bar button{padding-block:6px}
+.shell .bar .brand svg{height:28px}
+#dock #composeOptions{display:contents}
+#dock #compactOptions{display:none}
+#thread .head,#dock .controls{gap:8px}
+#thread .answers{gap:12px}
+@media(min-width:700px){
+ #thread .answers:not(.single){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #thread .answers .settings select{min-width:0}
+}
+@media(max-width:699px){
+ .shell .bar{height:36px;min-height:36px;padding-block:2px;gap:4px}
+ .shell .bar button{padding-block:4px}
+ #dock .controls{display:flex;flex-wrap:wrap}
+ #dock #compactOptions{display:inline-flex;padding:8px;font-size:12px}
+ #dock #compactOptions[aria-expanded=false]+#composeOptions{display:none}
+ #dock #composeOptions{display:flex;flex-wrap:wrap;gap:8px 12px;flex:1 0 100%}
+ #dock .controls .right{flex:1 0 96px}
+ #dock .controls #send,#dock .controls #stop{width:100%}
+ #dock #gateway:not([hidden]){flex:1 0 100%;order:2;padding:4px}
+ #dock #prompt{min-height:40px;height:54px}
+}
+@media(max-width:440px){
+ #thread .result,#thread #questionBar,#thread .pastQuestion{font-size:13px}
+ #thread .answers article,#thread #unified{padding:12px}
+}
+/* C16 (Claude): team profile flow and local model controls */
+#prefBody h4{margin:20px 0 4px;font-size:13px;letter-spacing:.02em;color:var(--muted);text-transform:uppercase}
+#prefBody .prefFlow{margin:8px 0 4px 20px;padding:0;font-size:13px;line-height:1.6}
+#prefBody .prefRoles{margin:8px 0;padding:0 0 0 16px;font-size:13px;line-height:1.6;color:var(--muted)}
+#prefBody .prefRoles strong{color:var(--ink,inherit);font-weight:600}
+#prefBody .prefActions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}

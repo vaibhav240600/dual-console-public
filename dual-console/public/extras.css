@@ -1,0 +1,68 @@
+/* Optional providers. Scope the controls so unrelated settings inherit no extra spacing. */
+.extraSetupList{display:grid;min-width:0;gap:6px}
+.extraSetupList p,.extraStatus{font-size:12.5px;line-height:1.5;color:var(--sub);margin:0;overflow-wrap:anywhere}
+.extraSetupList .extraIntro{margin-bottom:7px;color:var(--ink)}
+.extraSetupList .switch{font-weight:600;gap:8px;font-size:13px;max-width:100%;width:fit-content}
+.extraSetupList .switch i{flex-shrink:0}
+.extraSetup{display:grid;gap:7px;min-width:0;border-top:1px solid var(--edge);padding:11px 0 6px}
+.extraHead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+.extraSetup .outline{font-size:12px;padding:6px 9px;min-height:29px}
+.extraSetup select,.extraSetup input[type=password]{display:block;max-width:100%;min-width:0;width:100%;padding:8px 10px;font-size:13px;border:1px solid var(--border);background:var(--surface);border-radius:7px}
+.extraStatus:empty{display:none}
+.extraStatus[data-ready=true],.extraKey summary{color:var(--cyan)}
+.extraKey summary{font-size:13px;cursor:pointer}
+.extraKey p,.extraKey input{margin:8px 0}
+.extraKey button{margin:0 6px 4px 0}
+#dock #extraSelection{
+  display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;
+  text-align:left;background:transparent;border:0;padding:3px 4px;margin-bottom:5px;font-size:12px;color:var(--cyan)
+}
+#dock #extraSelection:hover{text-decoration:underline}
+#extraPanels{display:grid;gap:10px;min-width:0;margin-top:12px}
+#extraPanels.extraNotes{margin:0 0 12px}
+#extraPanels.extraPeers{grid-template-columns:repeat(auto-fit,minmax(min(234px,100%),1fr))}
+#extraPanels .extraReply{min-width:0;overflow-wrap:anywhere}
+#extraPanels .extraHead{font-size:14px}
+#extraPanels .extraHead strong{font-weight:600}
+#extraPanels .extraHead .state{font-size:11.5px;line-height:1.35}
+#extraPanels .extraReply .result{min-height:0;max-height:none;padding:12px 0}
+#extraPanels .extraReply .meta{font-size:12px}
+#extraPanels .extraReply .actions button{font-size:12px;padding:5px 9px}
+#extraPanels .extraReply[data-provider=agy]{--edgeColor:#869eee}
+#extraPanels .extraReply[data-provider=copilot]{--edgeColor:#a38ce8}
+#extraPanels .extraReply[data-provider=deepseek]{--edgeColor:#548fe8}
+#extraPanels.extraPeers article{border-top:2px solid var(--edgeColor)}
+#extraPanels.extraNotes details{background:var(--glass);border:1px solid var(--edge);border-radius:9px;padding:0 12px}
+#extraPanels.extraNotes summary{list-style:none;cursor:pointer;padding:9px 0}
+#extraPanels.extraNotes summary::-webkit-details-marker{display:none}
+#extraPanels.extraNotes summary::before{content:'';border:solid var(--edgeColor);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);height:6px;width:6px;margin:0 6px 0 2px}
+#extraPanels.extraNotes details[open] summary::before{transform:rotate(45deg)}
+#extraPanels.extraNotes .actions{padding-bottom:8px}
+@media(max-width:699px){
+  #thread[data-focus=extras] .answers,#thread:not([data-focus=extras]) #extraPanels{display:none}
+  #extraPanels.extraPeers{grid-template-columns:minmax(0,1fr)}
+  #extraPanels{margin-top:0}
+  #thread #paneSwitch:has([data-response=extras]){gap:2px;padding:4px}
+  #thread #paneSwitch:has([data-response=extras]) button{min-width:0;padding:8px 3px;font-size:clamp(11px,3.25vw,13px)}
+}
+@media(max-width:425px){
+  #paneSwitch:has([data-response=extras]) svg{display:none}
+  .extraSetup .outline{font-size:11.5px;padding:5px 7px}
+}
+
+#gateway{font-size:12px;padding:6px 8px;color:var(--cyan)}
+.personalDialog{width:min(590px,94vw);max-height:90dvh;overflow:auto}
+.personalDialog p{line-height:1.5;color:var(--muted)}
+.personalDialog label{display:block;margin-top:10px}
+.personalDialog textarea,.personalDialog select{display:block;width:100%;margin:6px 0;box-sizing:border-box;background:var(--surface);color:var(--ink);border:1px solid var(--edge);border-radius:8px;padding:10px;font:inherit}
+.personalDialog textarea{min-height:76px;resize:vertical}
+#privateAnswer{max-height:40dvh;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;user-select:text}
+.personalDialog .dialogfoot{flex-wrap:wrap}
+
+#privateNotes{margin:8px 0;padding:10px;border:1px solid var(--edge);border-radius:9px;font-size:13px}
+#privateNotes summary{cursor:pointer;color:var(--cyan)}
+#privateNotes input{width:min(100%,310px);margin-block:8px}
+#privateNotes button{padding:5px 9px}
+#privateNotes p,#noteStatus{margin-top:8px;color:var(--muted)}
+#notePreview{max-height:16vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.45}
+#notePreview:empty{display:none}

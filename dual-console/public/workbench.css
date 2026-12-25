@@ -1,0 +1,11 @@
+#toolsOpen{justify-content:flex-start;gap:9px;padding:9px 12px;color:var(--ink);border:1px solid var(--edge);font-size:13px}
+#toolsOpen span{color:var(--cyan);font:600 14px Consolas,monospace}
+#workbench{width:min(680px,94vw);max-width:94vw;max-height:92dvh;overflow:auto}
+#workbench .folderRow{display:flex;gap:8px}
+#workbench label,#workbench h3{display:block;font-size:13px;font-weight:600;margin:16px 0 8px}
+#workbench #projectFolder{width:100%;min-width:0;padding:10px;border:1px solid var(--edge);border-radius:8px;background:var(--band);color:var(--ink)}
+#workbench .toolRow{display:flex;flex-wrap:wrap;gap:7px}
+#workbench p,#workStatus{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin:12px 0;overflow-wrap:anywhere}
+#workbench #gitOutput{color:var(--ink);background:var(--band);font:12px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:28dvh;overflow:auto;padding:12px;border-radius:9px;user-select:text}
+#workbench button{font-size:13px}
+#workbench .close{font-size:20px}

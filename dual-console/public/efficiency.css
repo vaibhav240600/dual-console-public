@@ -1,0 +1,36 @@
+#dock .controls #ratingsBtn{padding:4px 0;font-size:12px;color:var(--cyan)}
+#ratings .switch{flex-wrap:wrap}
+#routeReview .routeGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#routeReview label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted);min-width:0}
+#routeReview input,#routeReview select{width:100%;min-width:0}
+#routeQuestions label{margin:12px 0}
+#routeModels,#routeTrail div,#ratingStats{padding:14px;margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;background:var(--glass);border-radius:9px;font-size:14px;max-height:30vh;overflow:auto}
+#routeModels{color:var(--cyan);border:1px solid var(--edge);font-weight:500}
+#routeReview .dialogfoot,#ratings .dialogfoot,#feedback{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#routeReview .dialogfoot,#ratings .dialogfoot{justify-content:flex-end}
+#feedback{justify-content:flex-end;color:var(--muted);font-size:12px;margin-top:10px}
+#feedback button{font-size:12px;padding:6px 9px}
+#routeReview summary{cursor:pointer;font-size:13px}
+#feedback span{margin-right:auto}
+@media(max-width:540px){#dock .controls{flex-wrap:wrap}#dock .controls .switch{gap:4px}#routeReview .dialogfoot button{flex:auto}#feedback span{flex-basis:100%}}
+.missingMeter{height:6px;border-radius:5px;background:repeating-linear-gradient(120deg,var(--edge) 0 4px,transparent 4px 7px);border:1px solid var(--edge)}
+#rail #miniLimit .missingMeter{margin:2px 10px 6px}
+#rail #miniLimit .meterTime{padding:0 10px;font-size:11px}
+#rail .railEnd{min-height:0;overflow-y:auto;flex-shrink:1}
+#rail #miniLimit{padding:0 0 5px}
+#rail .usageLine{display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:7px;color:var(--ink)}
+#rail .usageLine svg,#recents button svg{width:15px;height:15px;flex-shrink:0;color:var(--muted)}
+#rail .usageLine small{margin-left:auto;padding:0}
+#rail #miniLimit .miniRow{margin:0 10px 3px}
+#rail #miniLimit progress{width:calc(100% - 20px);margin:2px 10px 6px}
+#paneSwitch button{display:inline-flex;align-items:center;gap:6px;justify-content:center}
+#paneSwitch svg{width:15px;height:15px}
+@media(max-width:760px){#thread .answers .mark{color:var(--ink);background:transparent;width:24px;height:26px}#thread .answers .mark svg{width:21px;height:21px}}
+@media(max-width:530px){
+  #dock .controls{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;align-items:center}
+  #dock .controls .right{grid-column:1/-1;width:100%}
+  #dock .controls #ratingsBtn{justify-self:start;padding:0}
+  #dock .controls #preview{grid-column:1/-1;grid-row:3;padding:0;text-align:left}
+  #dock .controls .switch{font-size:12px;gap:6px}
+}
+@media(max-width:380px){#paneSwitch button{gap:3px;font-size:12px;padding:7px 3px}#paneSwitch svg{width:13px;height:13px}}

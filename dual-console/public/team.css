@@ -1,0 +1,54 @@
+#team #delegate{border:1px solid var(--edge);border-radius:12px;padding:15px;background:var(--band);margin:16px 0}
+#team #delegate summary{color:var(--cyan);cursor:pointer;font-weight:600}
+#team #delegate .tActions{margin:12px 0}
+#team #delegate output:not(:empty),#team #privateCheck:not(:empty){display:block;background:var(--surface);border-radius:8px;padding:12px;margin:10px 0;white-space:pre-wrap;max-height:260px;overflow:auto;color:var(--ink)}
+#team #criteriaList input{min-width:0}
+#teamOpen{justify-content:flex-start;gap:9px;padding:9px 12px;color:var(--ink);border:1px solid var(--edge);font-size:13px}
+#teamOpen span{color:var(--cyan);font-size:16px}
+#team{width:min(960px,95vw);max-width:none;height:min(900px,94dvh);max-height:96dvh;background:var(--surface);color:var(--ink);padding:0;border:1px solid var(--edge);border-radius:16px}
+#team[open]{display:flex;flex-direction:column}
+#team header,#team footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 24px;background:var(--band);margin:0;text-align:left;position:static;width:auto;height:auto;flex:none}
+#team header{border-bottom:1px solid var(--edge)}
+#team header small{color:var(--cyan);font-size:10px;letter-spacing:1.6px;font-weight:650}
+#team h2{font-size:22px;margin:4px 0 0}
+#teamClose{font-size:22px}
+#team footer{border-top:1px solid var(--edge);color:var(--ink);font-size:13px}
+#team footer button{flex:none}
+#team .tScroll{overflow:auto;min-height:0;flex:1;padding:20px 24px;overscroll-behavior:contain}
+#team .tModes,#team .tActions,#teamLearning{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#team .tModes{display:inline-flex;background:var(--band);border-radius:10px;padding:4px}
+#team .tModes button[aria-pressed=true]{background:#1761b6;color:white}
+#team p,#team output,#team li{font-size:13px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+#team p{margin:10px 0 14px}
+#team label{display:block;font-size:13px;font-weight:600;min-width:0}
+#team .tInline,#team .tActions label{display:flex;align-items:center;gap:8px;font-weight:500}
+#team :is(textarea,input:not([type=checkbox])){display:block;width:100%;font:400 13px/1.5 'Segoe UI',sans-serif;background:var(--glass);color:var(--ink);border:1px solid var(--edge);padding:8px 12px;border-radius:8px;margin:6px 0 12px}
+#team textarea{min-height:74px;height:82px}
+#team textarea:focus,#team input:focus{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+#team .tActions label select{font-size:12px;max-width:158px}
+#team .tAuthors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+#team .author,#teamQueue{border:1px solid var(--edge);border-top:2px solid #649dea;background:var(--card);padding:16px;border-radius:12px}
+#team .author:first-child{border-top-color:#df946d}
+#team h3{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 16px;font-size:17px}
+#team h3 small{font-size:12px;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
+#team output{display:block;white-space:pre-wrap}
+#team .tScroll output:not(:empty){margin:12px 0;padding:12px;background:var(--band);border-radius:8px}
+#team #teamNotice{color:var(--ink)}
+#team #teamDiff{background:var(--glass);font:12px/1.5 Consolas,monospace;max-height:38vh;overflow:auto;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#teamQueue button,#team details,#teamLearning{margin-top:16px}
+#team summary{cursor:pointer;font-size:14px;color:var(--cyan)}
+#team ol{margin:8px 0;padding-left:20px}
+#team .tActions button,#teamLearning button{font-size:13px}
+#team input[type=checkbox]{accent-color:#289df4}
+@media(max-width:699px){
+ #team .tAuthors{grid-template-columns:minmax(0,1fr)}
+ #team .tScroll,#team header,#team footer,#team .author{padding:12px}
+ #team .tModes{width:100%;gap:4px}
+ #team .tModes button{flex:1;font-size:13px;padding:8px}
+ #team footer{flex-wrap:wrap;gap:6px}
+ #team footer>div{max-height:72px;overflow:auto}
+ #team footer button{width:100%}
+ #team .tActions label{flex-wrap:wrap}
+ #team header small{font-size:9px}
+ #team h2{font-size:19px}
+}

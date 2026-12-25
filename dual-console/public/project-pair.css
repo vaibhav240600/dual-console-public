@@ -1,0 +1,14 @@
+#agentPair{width:min(1030px,96vw);max-width:96vw;max-height:94dvh;overflow:auto}
+#agentPair .pairGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#agentPair .pairGrid>section{border-radius:12px;padding:14px;border:1px solid var(--edge);background:var(--band);min-width:0}
+#agentPair .pairActions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+#agentPair label{display:block;font-size:13px;margin:8px 0}
+#agentPair input,#agentPair textarea,#agentPair select{padding:9px;border:1px solid var(--edge);border-radius:8px;color:var(--ink);background:var(--surface);font-size:14px}
+#agentPair input,#agentPair textarea{display:block;width:100%;margin-top:4px}
+#agentPair p,#agentPair output,#agentPair strong{font-size:13px;overflow-wrap:anywhere;line-height:1.5}
+#agentPair output,#agentPair summary{color:var(--cyan)}
+#agentPair .pending{padding:10px;border:1px solid var(--cyan);margin:10px 0;border-radius:8px}
+#agentPair pre{font:13px/1.5 Consolas,monospace;max-height:30dvh;overflow:auto;background:var(--surface);padding:10px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+#agentPair h3{margin:0;font-size:15px}
+#agentPair button:not(.plain){font-size:13px}
+@media(max-width:700px){#agentPair .pairGrid{grid-template-columns:minmax(0,1fr)}}
